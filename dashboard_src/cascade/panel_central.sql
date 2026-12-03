@@ -3,7 +3,7 @@
 -- Month: the latest completed month, like the other Hypertension headlines.
 -- Sources:
 --   heart360tk_reporting.indicator_metrics (import version 3 zips):
---     population.eligible_18plus, population.htn_prevalence_pct   (eligible_population_and_prevalence)
+--     population.eligible_18plus, population.htn_prevalence_pct   (eligible_population_and_prevelance, as Gyan named it)
 --     screening.screened, screening.raised_bp, screening.starter_medicine   (screening_indicators)
 --   EHR reporting tables (leaf nodes): new I10 registrations this year (diagnosed), registered,
 --   under care, BP controlled.
