@@ -45,7 +45,7 @@ REVIEWED_EDITS = {
     # Owner request 2026-11-18 (story 14.3, H360-463, H360-454): the new screening and treatment
     # cascades replace the old cascade card. Built from dashboard_src/cascade/ by
     # scripts/build_cascade_panel.py; temporary demo data until H360-501, H360-504 and H360-505.
-    "panel-stc": "9d09f884067eb950b48598afe11ccab01117cd21445c35ba07664c4c0d0674e5",
+    "panel-stc": "d9bdf1c91c38af32d9b117f6d2a1323be0d3fd34b127eb5116952f8fd5d876dc",
     "panel-outcomes": "e1572c327a784463b92c50ecd35f4a44d3b8c23f8ba4a6c679ad0898ce1fc6f7",
     "panel-7": "1e81f98c68630066a95df33f50a8f38c4438070c07de50d87c5d53ee2da03a51",
     "panel-8": "a12d8757a7adf5e94bd9947b5f5183cf1fa429a235c17e071dde41182da73c0d",

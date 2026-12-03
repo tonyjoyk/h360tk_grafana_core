@@ -26,7 +26,7 @@ const cascade = (() => {
   // To switch country, change ACTIVE.
   const COUNTRIES = {
     idn: {
-      name: 'Indonesia', ageGroup: '15+', who: 'Eligible adults (15+)', yearStartMonth: 1,
+      name: 'Indonesia', ageGroup: '18+', who: 'Eligible adults (18+)', yearStartMonth: 1,
       labels: { eligible: 'Adults eligible for screening', screened: 'Adults screened', raised: 'BP ≥ 140/90', linked: 'Given starter medicine', diagnosed: 'Diagnosed this year' },
       short: { eligible: 'eligible', screened: 'screened', raised: 'raised BP', linked: 'given starter medicine', diagnosed: 'diagnosed' },
     },

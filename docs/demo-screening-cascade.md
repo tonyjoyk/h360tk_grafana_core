@@ -28,7 +28,7 @@ Any agent changing the Hypertension Overview row on `demo/cascade-cohort` should
 
 | Grid | Element | Plugin | Content |
 |---|---|---|---|
-| x=0 w=16 h=9 | `panel-stc` | `marcusolsson-dynamictext-panel` 6.3.0 | One section titled **Screening-to-treatment cascade**. It holds two horizontal cascades (screening on the left, treatment on the right), split by a thin divider. They have no sub-titles. Each half ends with a denominator footer: `100% = 30,500 eligible adults aged 15+` and `100% = 14,500 estimated adults with hypertension`. |
+| x=0 w=16 h=9 | `panel-stc` | `marcusolsson-dynamictext-panel` 6.3.0 | One section titled **Screening-to-treatment cascade**. It holds two horizontal cascades (screening on the left, treatment on the right), split by a thin divider. They have no sub-titles. Each half ends with a denominator footer: `100% = 30,500 eligible adults aged 18+` and `100% = 14,500 estimated adults with hypertension`. |
 | x=16 w=8 h=9 | `panel-1` | `volkovlabs-echarts-panel` 7.2.5 | **Patients protected from heart attacks and strokes**: a green headline (`3,320 patients`) plus the controlled-BP trend. |
 
 The cascade is one Grafana panel on purpose. One border and one title make the two charts read as one section. Two panels would each get their own border and title.

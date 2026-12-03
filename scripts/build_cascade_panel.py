@@ -12,6 +12,12 @@ in the Overview indicators row (LAYOUT). Nothing else in the file changes.
   python3 scripts/build_cascade_panel.py          # write
   python3 scripts/build_cascade_panel.py --check  # exit 1 if the dashboard is stale
 
+For the release branch (central node, real data from indicator_metrics):
+  python3 scripts/build_cascade_panel.py --dashboard ../h360tk_grafana_core-H360-321/grafana_provisioning/dashboards/"HEARTS360 Dashboards"/heart360.hypertension-diabetes.program.json \
+      --sql dashboard_src/cascade/panel_central.sql --central-only
+--central-only shows the whole Overview indicators row (the cascades and "Patients protected") only
+when isCentralNode is 1 (owner, 2026-12-03). Grafana hides whole rows, not single panels in a grid.
+
 After a change, re-pin panel-stc in scripts/check_htn_dm_untouched.py (--print-hashes).
 """
 from __future__ import annotations
@@ -25,6 +31,7 @@ SRC = ROOT / "dashboard_src" / "cascade"
 DASHBOARD = ROOT / "grafana_provisioning" / "dashboards" / "HEARTS360 Dashboards" / "heart360.hypertension-diabetes.program.json"
 SQL = SRC / "panel.sql"
 ELEMENT = "panel-stc"
+CENTRAL_ONLY = False
 # Overview indicators row, as in the baseline: the cascades take 2 of 3 columns, "Patients
 # protected" (panel-1) the third. The compact card (DESIGN.md) fits this.
 LAYOUT = {
@@ -42,9 +49,11 @@ DESCRIPTION = (
     "Treatment cascade: estimated adults with hypertension, then registered, under care and BP controlled. "
     "Each percent is a share of the estimate. Under care means at least one visit in the last 12 months. "
     "BP controlled means below 140/90 at the last visit. "
-    "Both charts use the location you picked and the latest completed month. "
-    "Population, prevalence and screening counts are example data, not program data."
+    "Both charts use the location you picked and the latest completed month."
 )
+EXAMPLE_NOTE = " Population, prevalence and screening counts are example data, not program data."
+REAL_SQL = "panel_central.sql"  # the one query that reads real data; the others get EXAMPLE_NOTE
+CENTRAL_VAR = "isCentralNode"
 
 AFTER_RENDER_TAIL = r"""
 // Hypertension tab, panel-stc: one row of numbers from dashboard_src/cascade/panel.sql.
@@ -70,7 +79,7 @@ def render(dashboard: dict) -> dict:
     element = dashboard["spec"]["elements"][ELEMENT]
     spec = element["spec"]
     spec["title"] = TITLE
-    spec["description"] = DESCRIPTION
+    spec["description"] = DESCRIPTION + ("" if SQL.name == REAL_SQL else EXAMPLE_NOTE)
     query = spec["data"]["spec"]["queries"][0]["spec"]["query"]
     query["datasource"] = {"name": "postgres-hypertension-cached"}
     query["spec"]["rawSql"] = sql
@@ -91,13 +100,32 @@ def render(dashboard: dict) -> dict:
                         found += 1
     if not found:
         raise SystemExit(f"{ELEMENT} is not in any layout row")
+    if CENTRAL_ONLY:
+        central_only(dashboard)
     return dashboard
+
+
+def central_only(dashboard: dict) -> None:
+    """Show the row that holds the cascades only on the central node (isCentralNode = 1)."""
+    spec = dashboard["spec"]
+    if not any(v["spec"]["name"] == CENTRAL_VAR for v in spec["variables"]):
+        raise SystemExit(f"--central-only needs the {CENTRAL_VAR} dashboard variable")
+    for row in spec["layout"]["spec"]["rows"]:
+        for tab in row["spec"]["layout"]["spec"].get("tabs", []):
+            for trow in tab["spec"]["layout"]["spec"].get("rows", []):
+                if any(it["spec"]["element"]["name"] == ELEMENT for it in trow["spec"]["layout"]["spec"].get("items", [])):
+                    trow["spec"]["conditionalRendering"] = {"kind": "ConditionalRenderingGroup", "spec": {
+                        "visibility": "show", "condition": "and", "items": [{"kind": "ConditionalRenderingVariable",
+                            "spec": {"variable": CENTRAL_VAR, "operator": "equals", "value": "1"}}]}}
+                    return
+    raise SystemExit(f"{ELEMENT} is not in any tab row")
 
 
 def main(argv: list[str]) -> int:
     # --dashboard PATH and --sql PATH write the card into another checkout (for example H360-321
     # with dashboard_src/cascade/panel_placeholder.sql). Defaults: this branch.
-    global DASHBOARD, SQL
+    global DASHBOARD, SQL, CENTRAL_ONLY
+    CENTRAL_ONLY = "--central-only" in argv
     if "--dashboard" in argv:
         DASHBOARD = Path(argv[argv.index("--dashboard") + 1]).resolve()
     if "--sql" in argv:
