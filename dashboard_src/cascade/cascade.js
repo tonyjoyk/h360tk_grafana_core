@@ -2,8 +2,9 @@
 // Declares one name: cascade. Self-contained. Built from HTN_Cascades_Indonesia_India_Ethiopia.html
 // and the UX audit of 2026-11-18 (ux-audit-2026-11-18.md): one denominator per chart (its first
 // bar), large colored percents above the bars, exact black counts, descriptive grey labels, thin
-// column lines, and in the screening chart only, a second percent under each label: the share of
-// the step before ("9% of screened"). No target lines (owner, 2026-11-26).
+// column lines. The second percent under each screening label (the share of the step before,
+// "9% of screened") is commented out until its copy is settled (owner, 2026-12-03). No target lines
+// (owner, 2026-11-26).
 // Names and step 4 come from COUNTRIES, so a new country needs a new entry, not new code.
 // scripts/build_cascade_panel.py pastes this file into panel-stc on the Hypertension tab.
 const cascade = (() => {
@@ -11,7 +12,7 @@ const cascade = (() => {
   const num = (x) => (x === null || x === undefined || x === '' || isNaN(Number(x)) ? null : Number(x));
   const fmt = (x) => (num(x) === null ? '–' : Math.round(num(x)).toLocaleString('en-US'));
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const H = 120; // plot height in px
+  const H = 120; // minimum plot height in px (the plot grows to fill the panel; this keeps the inside-label test safe)
   const IN = 28; // a bar at least this tall holds its percent inside
   const pctTxt = (p) => (!isFinite(p) ? '–' : p >= 10 ? Math.round(p) + '%' : (Math.round(p * 10) / 10) + '%');
   const COLOR = { eligible: 'base', screened: 'screen', raised: 'raised', linked: 'link', diagnosed: 'start' };
@@ -82,9 +83,8 @@ const cascade = (() => {
       + (o.warn ? '<div class="csc-warn">' + esc(o.warn) + '</div>' : '') + '</div>';
   };
 
-  // The screening slots. The bar percent is always a share of the first bar. Every bar after
-  // "screened" adds the share of the bar just before it ("9% of screened"). Step 4 (linked) shows
-  // only when the query has a value for it.
+  // The screening slots. The bar percent is always a share of the first bar. Step 4 (linked) shows
+  // only when the query has a value for it. A bar bigger than the one before it still gets a warning.
   const screeningBars = (c, d) => {
     const base = num(d.adults) || 0;
     const keys = ['eligible', 'screened', 'raised', 'linked', 'diagnosed'].filter((k) => k !== 'linked' || num(d.linked) !== null);
@@ -94,7 +94,9 @@ const cascade = (() => {
       const v = k === 'eligible' ? base : (num(d[k]) || 0);
       const b = { k, label: c.labels[k], v, c: COLOR[k] };
       if (prev && prev.k !== 'eligible') {
-        b.line = { pct: pctTxt(prev.v > 0 ? v / prev.v * 100 : NaN), word: 'of ' + c.short[prev.k] };
+        // Hidden for this release: the share of the step before ("9% of screened") needs its copy
+        // thought through first (owner, 2026-12-03). Uncomment to bring the line back.
+        // b.line = { pct: pctTxt(prev.v > 0 ? v / prev.v * 100 : NaN), word: 'of ' + c.short[prev.k] };
         if (v > prev.v) warns.push(b.label + ' (' + fmt(v) + ') is bigger than ' + prev.label + ' (' + fmt(prev.v) + '). Check the numbers.');
       }
       prev = b;

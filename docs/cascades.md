@@ -20,7 +20,7 @@ If your stack uses port 3000, change `3100` to `3000` in the link.
 | **Treatment cascade** (right) | Estimated adults with hypertension, then registered, under care and BP controlled | Estimate: example population × example prevalence (11.94%). The other three numbers are live patient data. |
 
 - The big colored percent on each bar is a share of the first bar in its chart.
-- In the screening chart, the grey line "9% of screened" is the share of the step before.
+- The second percent under each screening bar (the share of the step before, for example "9% of screened") is commented out in `dashboard_src/cascade/cascade.js` until its wording is settled.
 - Dashed lines are targets, labeled "Target = 46%". The line under the bar says the progress: "87% of target", "7.9% of target".
 - Every bar looks the same. The newly diagnosed bar comes from a different system (EHR), so it has no step rate.
 - The month is the latest completed month (October 2026 in the demo). Screening counts are year to date.

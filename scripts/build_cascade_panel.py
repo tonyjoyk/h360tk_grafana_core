@@ -36,8 +36,7 @@ LAYOUT = {
 TITLE = ""
 DESCRIPTION = (
     "Screening cascade: adults screened this year, from eligible to diagnosed with hypertension this year. "
-    "Each percent above a bar is a share of the first bar. From raised BP on, the line under each bar is "
-    "its share of the step before it, for example \"9% of screened\". "
+    "Each percent above a bar is a share of the first bar. "
     "Eligible, screened and raised BP come from CKG. The starter medicine bar shows only when there is data for it. "
     "Diagnosed this year counts new I10 registrations in puskesmas EHR data, a different system. "
     "Treatment cascade: estimated adults with hypertension, then registered, under care and BP controlled. "
